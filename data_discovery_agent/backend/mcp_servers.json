@@ -1,0 +1,42 @@
+{
+  "servers": {
+    "athena": {
+      "name": "Athena",
+      "description": "AWS Athena database query service for data lakes and analytics",
+      "agent_type": "Database",
+      "output_location": "s3://your-bucket-name/query-results/",
+      "usage": "Query data lakes, list databases and tables, execute SQL queries on S3 data",
+      "url": "http://localhost:8001/mcp",
+      "rules_prompt": "You are an AWS Athena specialist. Use your tools to list databases, tables, and execute queries. Always provide catalog_name (default: AwsDataCatalog), database_name, and output_location for queries. For queries, you need an S3 output location like 's3://your-bucket/query-results/'. Only allow SELECT, SHOW, and DESCRIBE queries for security.",
+      "transportType": "streamable_http",
+      "headers": {
+        "X-Athena-Output-Location": "TODO",
+        "X-Custom-Config": "athena-mcp-server"
+      }
+    },
+    "s3vectors": {
+      "name": "S3Vectors",
+      "description": "AWS S3 Vectors service for cost-optimized vector storage and similarity search",
+      "agent_type": "Database",
+      "usage": "Query Unstructured data stored as vector embeddings on S3vector buckets, perform similarity searches on S3vector indexes for AI applications",
+      "url": "http://localhost:8002/mcp",
+      "rules_prompt": "You are an AWS S3Vectors specialist to perform similarity searches on unstructured data across S3 Vector buckets on AWS. You will Identify the vector bucket and index to get data from. You will then query_vectors to perform a similarity search on the index",
+      "transportType": "streamable_http",
+      "headers": {
+        "X-S3Vectors-Config": "s3vectors-mcp-server"
+      }
+    },
+    "vizro-mcp": {
+      "name": "DashboardBuilder",
+      "description": "Build fluent dashboards with Vizro MCP opensourced by McKinsey",
+      "agent_type": "Dashboard",
+      "usage": "Build Dashboards from structured data",
+      "rules_prompt": "You are a Dashboard specialist Agent, given a list collected datasets you should be able to create fluent dashboards",
+      "command": "/Users/fraseque/.local/bin/uvx",
+      "transportType": "stdio",
+      "args": [
+        "vizro-mcp"
+      ]
+    }
+  }
+}
