@@ -1,0 +1,59 @@
+Ran Get file or directory contents 
+Completed with input: {
+  "owner": "runme-data-playground",
+  "repo": "serverless-datalake",
+  "path": "README.md"
+}
+
+Ran Get file or directory contents 
+Completed with input: {
+  "owner": "runme-data-playground",
+  "path": "data_discovery_agent/README.md",
+  "repo": "serverless-datalake"
+}
+
+Ran Get file or directory contents 
+Completed with input: {
+  "owner": "runme-data-playground",
+  "path": "agentcore/WORKSHOP_README.md",
+  "repo": "serverless-datalake"
+}
+
+## Project Summary: Serverless Datalake
+
+The **serverless-datalake** repository is a comprehensive AWS data platform solution with two main components:
+
+### **Core Component: Serverless ETL Datalake**
+A production-grade ETL (Extract, Transform, Load) pipeline built on serverless AWS services:
+
+- **Amazon EventBridge** - High-throughput event router for ingesting data from heterogeneous sources
+- **Kinesis Firehose** - Buffers events and stores raw data as JSON files in S3
+- **AWS Glue** - Transforms raw event data, compresses/partitions it into Parquet format, and automatically generates/updates schemas
+- **Amazon Athena** - Enables SQL queries on the processed data lake
+- **Amazon QuickSight** - Visualizes query results for business intelligence
+- **AWS Lake Formation** - Provides fine-grained security with column-level and row-level access controls
+
+**Use Cases**: API usage tracking, state change notifications, content-based routing, and building data lakes for analytics.
+
+---
+
+### **Advanced Component: Data Discovery Agent**
+An AI-powered multi-agent system that enables intelligent data exploration across multiple databases:
+
+- **Orchestrator Agent** - Classifies queries and coordinates specialist agents
+- **Specialist Agents** - Connect to databases via Model Context Protocol (MCP) servers (Athena, Glue, MySQL, ClickHouse, etc.)
+- **Dashboard Builder** - Automatically generates interactive visualizations
+- **Verifier Agent** - Ensures query completeness and data quality
+- **Business Analyst** - Creates comprehensive analysis reports with insights and recommendations
+- **Human-in-the-Loop Security** - Tool approval system for controlled access
+
+**Features**: Natural language queries, cross-database analysis, automated dashboard generation, schema discovery, and pattern recognition.
+
+---
+
+### **AgentCore Deployment**
+Infrastructure for deploying MCP servers to AWS Bedrock AgentCore Gateway with complete authentication and orchestration setup.
+
+---
+
+**Overall Purpose**: To provide a complete, secure, serverless data platform that combines real-time event processing with intelligent AI-driven data discovery and analysis capabilities.
